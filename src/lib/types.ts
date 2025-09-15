@@ -3,7 +3,7 @@
 export type User = {
   email: string;
   password?: string; // Stored for simulation, would be hashed in a real app
-  role: 'contestant' | 'participant' | 'admin';
+  role: 'participant' | 'admin';
   votes?: number;
 };
 

@@ -45,7 +45,7 @@ const optimizeContestantImageFlow = ai.defineFlow(
       model: 'googleai/gemini-2.5-flash-image-preview',
       prompt: [
         {media: {url: input.photoDataUri}},
-        {text: 'resize this image to 500x500 pixels.'},
+        {text: 'resize this image to 500x750 pixels and ensure the main subject is centered and fully visible.'},
       ],
       config: {
         responseModalities: ['TEXT', 'IMAGE'],

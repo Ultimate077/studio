@@ -34,7 +34,7 @@ const generateContestantBioPrompt = ai.definePrompt({
   output: {schema: GenerateContestantBioOutputSchema},
   prompt: `You are an expert biography writer for beauty pageant contestants.
 
-  Given the following unstructured data and the contestant's name, create a concise and engaging biography suitable for a pageant program.
+  Given the following unstructured data and the contestant's name, create a concise and engaging biography suitable for a pageant program. The biography should be around 50-70 words.
 
   Name: {{{name}}}
   Unstructured Data: {{{unstructuredData}}}

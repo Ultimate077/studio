@@ -35,7 +35,7 @@ const formSchema = z.object({
     message: "Password must be at least 8 characters.",
   }),
     confirmPassword: z.string(),
-  role: z.enum(["contestant", "participant", "admin"], {
+  role: z.enum(["participant", "admin"], {
     required_error: "Please select a role.",
   }),
 }).refine(data => data.password === data.confirmPassword, {
@@ -88,9 +88,7 @@ export default function RegistrationForm() {
                 description: `Welcome! You are now registered as a ${role}.`,
             });
             
-            if (role === 'contestant') {
-                router.push('/contestant');
-            } else if (role === 'participant') {
+            if (role === 'participant') {
                 router.push('/participant');
             } else if (role === 'admin') {
                 router.push('/admin');
@@ -173,7 +171,6 @@ export default function RegistrationForm() {
                                         </Trigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="contestant">Contestant</SelectItem>
                                             <SelectItem value="participant">Participant</SelectItem>
                                             <SelectItem value="admin">Admin</SelectItem>
                                         </SelectContent>

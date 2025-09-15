@@ -28,11 +28,6 @@ const Header = () => {
           </Link>
           {user ? (
             <Fragment>
-              {user.role === 'contestant' && (
-                <Button asChild variant="ghost">
-                  <Link href="/contestant">Dashboard</Link>
-                </Button>
-              )}
                {user.role === 'participant' && (
                 <Button asChild variant="ghost">
                   <Link href="/participant">Dashboard</Link>
