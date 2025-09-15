@@ -43,8 +43,6 @@ const formSchema = z.object({
     path: ["confirmPassword"],
 });
 
-const ADMIN_EMAIL = "ultimateekpo77@gmail.com";
-
 export default function RegistrationForm() {
     const { toast } = useToast();
     const { register } = useAuth();
@@ -60,37 +58,17 @@ export default function RegistrationForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        let role = values.role;
-        // Check if the email matches the designated admin email
-        if (values.email.toLowerCase() === ADMIN_EMAIL && values.role !== 'admin') {
-            toast({
-                title: "Registration Error",
-                description: `The email ${ADMIN_EMAIL} is reserved for admins. Please select the 'Admin' role.`,
-                variant: "destructive",
-            });
-            return;
-        }
-
-        if (values.email.toLowerCase() !== ADMIN_EMAIL && values.role === 'admin') {
-            toast({
-                title: "Registration Error",
-                description: `You are not authorized to register as an admin.`,
-                variant: "destructive",
-            });
-            return;
-        }
-
         const success = register(values);
         
         if (success) {
             toast({
                 title: "Registration Successful!",
-                description: `Welcome! You are now registered as a ${role}.`,
+                description: `Welcome! You are now registered as a ${values.role}.`,
             });
             
-            if (role === 'participant') {
+            if (values.role === 'participant') {
                 router.push('/participant');
-            } else if (role === 'admin') {
+            } else if (values.role === 'admin') {
                 router.push('/admin');
             } else {
                 router.push('/');
