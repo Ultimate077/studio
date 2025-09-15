@@ -1,5 +1,6 @@
 // src/components/admin/ContestantList.tsx
-import { contestants } from "@/lib/data";
+'use client';
+
 import {
   Card,
   CardContent,
@@ -16,8 +17,31 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useEffect, useState } from "react";
+import type { Contestant } from "@/lib/data";
+import { contestants as initialContestants } from "@/lib/data";
 
 export default function ContestantList() {
+  const [contestants, setContestants] = useState<Contestant[]>(initialContestants);
+
+  useEffect(() => {
+    const updateContestants = () => {
+      const storedContestants = localStorage.getItem('contestants');
+      if (storedContestants) {
+        setContestants(JSON.parse(storedContestants));
+      }
+    };
+
+    updateContestants(); // Initial load
+
+    // Listen for custom event
+    window.addEventListener('contestantsUpdated', updateContestants);
+
+    return () => {
+      window.removeEventListener('contestantsUpdated', updateContestants);
+    };
+  }, []);
+
   return (
     <Card>
       <CardHeader>
