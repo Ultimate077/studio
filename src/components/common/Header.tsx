@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Crown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const Header = () => {
   return (
@@ -11,10 +12,16 @@ const Header = () => {
             Raffia City Pageant
           </span>
         </Link>
-        <nav>
+        <nav className="flex items-center gap-4">
           <Link href="/#contestants" className="text-sm font-medium transition-colors hover:text-primary">
             Contestants
           </Link>
+          <Link href="/#contact" className="text-sm font-medium transition-colors hover:text-primary">
+            Contact Us
+          </Link>
+          <Button asChild>
+            <Link href="/register">Sign Up/Login</Link>
+          </Button>
         </nav>
       </div>
     </header>
