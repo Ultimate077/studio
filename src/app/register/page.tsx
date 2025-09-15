@@ -1,6 +1,6 @@
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import RegistrationForm from "@/components/landing/RegistrationForm";
+import RegistrationForm from "@/components/auth/RegistrationForm";
 
 export default function RegisterPage() {
   return (

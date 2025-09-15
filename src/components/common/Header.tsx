@@ -48,7 +48,7 @@ const Header = () => {
           ) : (
             <Fragment>
               <Button asChild variant="ghost">
-                <Link href="/register">Login</Link>
+                <Link href="/login">Login</Link>
               </Button>
               <Button asChild>
                 <Link href="/register">Sign Up</Link>

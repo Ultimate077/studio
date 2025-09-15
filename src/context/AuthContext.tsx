@@ -1,17 +1,14 @@
 // src/context/AuthContext.tsx
 'use client';
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-
-type User = {
-  email: string;
-  role: 'contestant' | 'participant' | 'admin';
-  votes?: number;
-};
+import type { User, LoginCredentials, RegisterCredentials } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 type AuthContextType = {
   user: User | null;
   loading: boolean;
-  login: (user: User) => void;
+  login: (credentials: LoginCredentials) => boolean;
+  register: (credentials: RegisterCredentials) => boolean;
   logout: () => void;
   castVote: () => void;
   addVotes: (amount: number) => void;
@@ -22,6 +19,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -45,12 +43,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(updatedUser);
   };
 
-  const login = (userData: User) => {
-    updateUserInStorage(userData);
+  const login = (credentials: LoginCredentials): boolean => {
+    const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+    const foundUser = storedUsers.find(
+      (u: User) => u.email === credentials.email && u.password === credentials.password
+    );
+
+    if (foundUser) {
+      updateUserInStorage(foundUser);
+      return true;
+    }
+    return false;
   };
+
+  const register = (credentials: RegisterCredentials): boolean => {
+    let storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+    const existingUser = storedUsers.find((u: User) => u.email === credentials.email);
+
+    if (existingUser) {
+      return false; // User already exists
+    }
+
+    const newUser: User = {
+      email: credentials.email,
+      password: credentials.password,
+      role: credentials.role,
+    };
+    
+    if (credentials.role === 'participant') {
+      newUser.votes = 5;
+    }
+
+    storedUsers.push(newUser);
+    localStorage.setItem('users', JSON.stringify(storedUsers));
+    updateUserInStorage(newUser);
+    return true;
+  }
 
   const logout = () => {
     updateUserInStorage(null);
+    router.push('/');
   };
 
   const castVote = () => {
@@ -58,6 +90,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (currentUser && currentUser.role === 'participant' && (currentUser.votes ?? 0) > 0) {
             const updatedUser = { ...currentUser, votes: currentUser.votes! - 1 };
             updateUserInStorage(updatedUser);
+            // Also update the master list of users
+            let storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            storedUsers = storedUsers.map((u: User) => u.email === updatedUser.email ? updatedUser : u);
+            localStorage.setItem('users', JSON.stringify(storedUsers));
             return updatedUser;
         }
         return currentUser;
@@ -69,15 +105,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (currentUser && currentUser.role === 'participant') {
             const updatedUser = { ...currentUser, votes: (currentUser.votes ?? 0) + amount };
             updateUserInStorage(updatedUser);
+            // Also update the master list of users
+            let storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            storedUsers = storedUsers.map((u: User) => u.email === updatedUser.email ? updatedUser : u);
+            localStorage.setItem('users', JSON.stringify(storedUsers));
             return updatedUser;
         }
         return currentUser;
     });
   };
 
-
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, castVote, addVotes }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, castVote, addVotes }}>
       {children}
     </AuthContext.Provider>
   );

@@ -3,7 +3,7 @@ import EventSchedule from "@/components/landing/EventSchedule";
 import Hero from "@/components/landing/Hero";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import RegistrationForm from "@/components/landing/RegistrationForm";
+import HomeRegistration from "@/components/landing/HomeRegistration";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
         <Hero />
         <EventSchedule />
         <ContestantGallery />
-        <RegistrationForm />
+        <HomeRegistration />
       </main>
       <Footer />
     </div>
