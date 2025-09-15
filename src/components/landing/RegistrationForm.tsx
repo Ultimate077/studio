@@ -58,10 +58,10 @@ export default function RegistrationForm() {
     <section id="register" className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">
-                Register to Participate
+                Stay Updated
             </h2>
             <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed text-center mt-4">
-                Join the pageant as a contestant or a participant. Fill out the form below to get started.
+                Sign up to get latest info and update about our Contestants and Event.
             </p>
             <div className="mx-auto max-w-lg mt-12">
                 <Form {...form}>
@@ -97,7 +97,7 @@ export default function RegistrationForm() {
                             name="role"
                             render={({ field }) => (
                                 <FormItem>
-                                <FormLabel>I am a...</FormLabel>
+                                <FormLabel>Select your role</FormLabel>
                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                     <FormControl>
                                     <SelectTrigger>
@@ -113,7 +113,7 @@ export default function RegistrationForm() {
                                 </FormItem>
                             )}
                         />
-                        <Button type="submit" className="w-full">Register Now</Button>
+                        <Button type="submit" className="w-full">Sign Up</Button>
                     </form>
                 </Form>
             </div>
