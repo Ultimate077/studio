@@ -1,3 +1,4 @@
+// src/components/landing/RegistrationForm.tsx
 "use client";
 
 import { z } from "zod";
@@ -21,6 +22,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   email: z.string().email({
@@ -36,6 +39,8 @@ const formSchema = z.object({
 
 export default function RegistrationForm() {
     const { toast } = useToast();
+    const { login } = useAuth();
+    const router = useRouter();
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -46,12 +51,18 @@ export default function RegistrationForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        console.log(values);
+        login({ email: values.email, role: values.role });
         toast({
             title: "Registration Successful!",
             description: "Thank you for registering. We will be in touch shortly.",
         });
         form.reset();
+        
+        if (values.role === 'contestant') {
+            router.push('/contestant');
+        } else {
+            router.push('/');
+        }
     }
 
   return (

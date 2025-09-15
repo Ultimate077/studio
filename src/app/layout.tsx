@@ -1,11 +1,8 @@
-import type {Metadata} from 'next';
+// src/app/layout.tsx
+'use client';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-
-export const metadata: Metadata = {
-  title: 'Raffia City Pageant Showcase',
-  description: 'Annual pageant showcase for Raffia City',
-};
+import { AuthProvider } from '@/context/AuthContext';
 
 export default function RootLayout({
   children,
@@ -15,13 +12,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <title>Raffia City Pageant Showcase</title>
+        <meta name="description" content="Annual pageant showcase for Raffia City" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        {children}
-        <Toaster />
+        <AuthProvider>
+            {children}
+            <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );
