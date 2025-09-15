@@ -32,7 +32,7 @@ const formSchema = z.object({
   phone: z.string().min(10, {
     message: "Phone number must be at least 10 characters.",
   }),
-  role: z.enum(["contestant", "participant"], {
+  role: z.enum(["contestant", "participant", "admin"], {
     required_error: "Please select a role.",
   }),
 });
@@ -68,6 +68,8 @@ export default function RegistrationForm() {
             router.push('/contestant');
         } else if (values.role === 'participant') {
             router.push('/participant');
+        } else if (values.role === 'admin') {
+            router.push('/admin');
         } else {
             router.push('/');
         }
@@ -126,6 +128,7 @@ export default function RegistrationForm() {
                                     <SelectContent>
                                     <SelectItem value="contestant">Contestant</SelectItem>
                                     <SelectItem value="participant">Participant</SelectItem>
+                                    <SelectItem value="admin">Admin</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />

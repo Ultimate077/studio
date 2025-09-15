@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 
 type User = {
   email: string;
-  role: 'contestant' | 'participant';
+  role: 'contestant' | 'participant' | 'admin';
   votes?: number;
 };
 
