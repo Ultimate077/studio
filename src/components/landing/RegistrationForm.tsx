@@ -32,10 +32,13 @@ const formSchema = z.object({
   phone: z.string().min(10, {
     message: "Phone number must be at least 10 characters.",
   }),
-  role: z.enum(["contestant", "participant", "admin"], {
+  role: z.enum(["contestant", "participant"], {
     required_error: "Please select a role.",
   }),
 });
+
+// This is the designated admin email. In a real application, this would be managed securely in a backend.
+const ADMIN_EMAIL = "admin@example.com";
 
 export default function RegistrationForm() {
     const { toast } = useToast();
@@ -51,24 +54,31 @@ export default function RegistrationForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        const userData = { email: values.email, role: values.role };
-        if (values.role === 'participant') {
+        let role = values.role;
+        // Check if the email matches the designated admin email
+        if (values.email.toLowerCase() === ADMIN_EMAIL) {
+            role = 'admin';
+        }
+
+        const userData = { email: values.email, role };
+
+        if (role === 'participant') {
             login({ ...userData, votes: 5 });
         } else {
-            login(userData);
+            login(userData as any);
         }
 
         toast({
-            title: "Registration Successful!",
-            description: "Thank you for registering. We will be in touch shortly.",
+            title: "Login Successful!",
+            description: `Welcome! You are now logged in as a ${role}.`,
         });
         form.reset();
         
-        if (values.role === 'contestant') {
+        if (role === 'contestant') {
             router.push('/contestant');
-        } else if (values.role === 'participant') {
+        } else if (role === 'participant') {
             router.push('/participant');
-        } else if (values.role === 'admin') {
+        } else if (role === 'admin') {
             router.push('/admin');
         } else {
             router.push('/');
@@ -128,14 +138,13 @@ export default function RegistrationForm() {
                                     <SelectContent>
                                     <SelectItem value="contestant">Contestant</SelectItem>
                                     <SelectItem value="participant">Participant</SelectItem>
-                                    <SelectItem value="admin">Admin</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />
                                 </FormItem>
                             )}
                         />
-                        <Button type="submit" className="w-full">Sign Up</Button>
+                        <Button type="submit" className="w-full">Sign Up / Login</Button>
                     </form>
                 </Form>
             </div>
