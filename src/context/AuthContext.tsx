@@ -5,6 +5,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 type User = {
   email: string;
   role: 'contestant' | 'participant';
+  votes?: number;
 };
 
 type AuthContextType = {
@@ -12,6 +13,8 @@ type AuthContextType = {
   loading: boolean;
   login: (user: User) => void;
   logout: () => void;
+  castVote: () => void;
+  addVotes: (amount: number) => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -33,18 +36,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(false);
   }, []);
 
+  const updateUserInStorage = (updatedUser: User | null) => {
+    if (updatedUser) {
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+    } else {
+      localStorage.removeItem('user');
+    }
+    setUser(updatedUser);
+  };
+
   const login = (userData: User) => {
-    localStorage.setItem('user', JSON.stringify(userData));
-    setUser(userData);
+    updateUserInStorage(userData);
   };
 
   const logout = () => {
-    localStorage.removeItem('user');
-    setUser(null);
+    updateUserInStorage(null);
   };
 
+  const castVote = () => {
+    setUser(currentUser => {
+        if (currentUser && currentUser.role === 'participant' && (currentUser.votes ?? 0) > 0) {
+            const updatedUser = { ...currentUser, votes: currentUser.votes! - 1 };
+            updateUserInStorage(updatedUser);
+            return updatedUser;
+        }
+        return currentUser;
+    });
+  };
+
+  const addVotes = (amount: number) => {
+    setUser(currentUser => {
+        if (currentUser && currentUser.role === 'participant') {
+            const updatedUser = { ...currentUser, votes: (currentUser.votes ?? 0) + amount };
+            updateUserInStorage(updatedUser);
+            return updatedUser;
+        }
+        return currentUser;
+    });
+  };
+
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, castVote, addVotes }}>
       {children}
     </AuthContext.Provider>
   );

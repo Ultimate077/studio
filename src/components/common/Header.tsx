@@ -33,6 +33,11 @@ const Header = () => {
                   <Link href="/contestant">Dashboard</Link>
                 </Button>
               )}
+               {user.role === 'participant' && (
+                <Button asChild variant="ghost">
+                  <Link href="/participant">Dashboard</Link>
+                </Button>
+              )}
               <Button onClick={logout} variant="outline">Logout</Button>
             </Fragment>
           ) : (

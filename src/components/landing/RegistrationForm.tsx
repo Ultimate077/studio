@@ -51,7 +51,13 @@ export default function RegistrationForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        login({ email: values.email, role: values.role });
+        const userData = { email: values.email, role: values.role };
+        if (values.role === 'participant') {
+            login({ ...userData, votes: 5 });
+        } else {
+            login(userData);
+        }
+
         toast({
             title: "Registration Successful!",
             description: "Thank you for registering. We will be in touch shortly.",
@@ -60,6 +66,8 @@ export default function RegistrationForm() {
         
         if (values.role === 'contestant') {
             router.push('/contestant');
+        } else if (values.role === 'participant') {
+            router.push('/participant');
         } else {
             router.push('/');
         }
