@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Sparkles, Heart, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -65,7 +65,30 @@ export default function ContestantPage({ params }: ContestantPageProps) {
             <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
               {contestant.name}
             </h1>
-            <p className="mt-6 text-base md:text-lg leading-relaxed">{contestant.bio}</p>
+            
+            <div className="mt-8 space-y-8">
+                <div>
+                    <h2 className="font-headline text-2xl font-bold tracking-tight flex items-center gap-3 mb-3">
+                        <Sparkles className="h-6 w-6 text-primary" />
+                        Introduction
+                    </h2>
+                    <p className="text-base md:text-lg leading-relaxed">{contestant.profile.introduction}</p>
+                </div>
+                <div>
+                    <h2 className="font-headline text-2xl font-bold tracking-tight flex items-center gap-3 mb-3">
+                        <Trophy className="h-6 w-6 text-primary" />
+                        Ambitions
+                    </h2>
+                    <p className="text-base md:text-lg leading-relaxed">{contestant.profile.ambitions}</p>
+                </div>
+                <div>
+                    <h2 className="font-headline text-2xl font-bold tracking-tight flex items-center gap-3 mb-3">
+                        <Heart className="h-6 w-6 text-primary" />
+                        Community Involvement
+                    </h2>
+                    <p className="text-base md:text-lg leading-relaxed">{contestant.profile.communityInvolvement}</p>
+                </div>
+            </div>
 
             <h2 className="font-headline text-3xl font-bold tracking-tighter mt-12 mb-6">
               Gallery

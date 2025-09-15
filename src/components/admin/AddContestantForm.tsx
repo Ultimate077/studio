@@ -91,7 +91,7 @@ export default function AddContestantForm() {
         id: existingContestants.length + 1,
         name: values.name,
         slug: values.name.toLowerCase().replace(/\s+/g, '-'),
-        bio: result.bio,
+        profile: result.profile,
         profileImage: {
           src: result.optimizedPhotoDataUri,
           width: 500,

@@ -33,11 +33,23 @@ export type OnboardContestantInput = z.infer<
 
 // Output Schema: Defines the generated assets for the new contestant.
 const OnboardContestantOutputSchema = z.object({
-  bio: z
-    .string()
-    .describe(
-      'A compelling, professionally written biography for the contestant, based on the provided notes. Should be around 50-70 words.'
-    ),
+  profile: z.object({
+    introduction: z
+      .string()
+      .describe(
+        "A compelling introductory paragraph for the contestant, based on the provided notes. This should be a general overview, around 50-70 words."
+      ),
+    ambitions: z
+      .string()
+      .describe(
+        "A paragraph detailing the contestant's ambitions, goals, and what they hope to achieve. This should be around 50-70 words."
+      ),
+    communityInvolvement: z
+      .string()
+      .describe(
+        "A paragraph focusing on the contestant's connection to their community, their volunteer work, or local passions. This should be around 50-70 words."
+      ),
+  }),
   optimizedPhotoDataUri: z
     .string()
     .describe(
@@ -61,8 +73,8 @@ export async function onboardContestant(
 }
 
 // Define the prompt for generating the contestant's biography.
-const bioPrompt = ai.definePrompt({
-  name: 'generateContestantBio',
+const profilePrompt = ai.definePrompt({
+  name: 'generateContestantProfile',
   input: {
     schema: z.object({
       name: OnboardContestantInputSchema.shape.name,
@@ -71,12 +83,12 @@ const bioPrompt = ai.definePrompt({
   },
   output: {
     schema: z.object({
-      bio: OnboardContestantOutputSchema.shape.bio,
+      profile: OnboardContestantOutputSchema.shape.profile,
     }),
   },
-  prompt: `You are a professional copywriter for a beauty pageant. Your task is to write a compelling, short biography (50-70 words) for a contestant.
+  prompt: `You are a professional copywriter for a beauty pageant. Your task is to write a detailed, multi-part profile for a contestant.
 
-Use the provided notes to craft a narrative that highlights their passions, goals, and connection to the community.
+Use the provided notes to craft a narrative that highlights their passions, goals, and connection to the community. Each section should be a well-written paragraph of about 50-70 words.
 
 Contestant Name: {{{name}}}
 Notes: {{{notes}}}`,
@@ -115,16 +127,16 @@ const onboardContestantFlow = ai.defineFlow(
   },
   async input => {
     // Generate the bio and optimize the photo in parallel to save time.
-    const [bioResult, photoResult] = await Promise.all([
-      bioPrompt({ name: input.name, notes: input.notes }),
+    const [profileResult, photoResult] = await Promise.all([
+      profilePrompt({ name: input.name, notes: input.notes }),
       photoPrompt({ photoDataUri: input.photoDataUri }),
     ]);
 
     const optimizedPhoto = photoResult.media.url;
-    const bio = bioResult.output!.bio;
+    const profile = profileResult.output!.profile;
 
     return {
-      bio,
+      profile,
       optimizedPhotoDataUri: optimizedPhoto!,
     };
   }
