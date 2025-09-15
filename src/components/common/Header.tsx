@@ -19,8 +19,11 @@ const Header = () => {
           <Link href="/#contact" className="text-sm font-medium transition-colors hover:text-primary">
             Contact Us
           </Link>
+          <Button asChild variant="ghost">
+            <Link href="/register">Login</Link>
+          </Button>
           <Button asChild>
-            <Link href="/register">Sign Up/Login</Link>
+            <Link href="/register">Sign Up</Link>
           </Button>
         </nav>
       </div>
