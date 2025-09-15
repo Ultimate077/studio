@@ -9,6 +9,4 @@ export type User = {
 
 export type LoginCredentials = Pick<User, 'email' | 'password'>;
 
-export type RegisterCredentials = Omit<User, 'votes' | 'password'> & {
-    password?: string;
-};
+export type RegisterCredentials = Omit<User, 'votes'>;

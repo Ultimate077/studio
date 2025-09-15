@@ -71,7 +71,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     
     if (credentials.role === 'participant') {
-      newUser.votes = 5;
+      newUser.votes = 5; // Free votes for participants
+    }
+
+    if (credentials.role === 'contestant') {
+      // In a real app, this might be handled server-side after payment
+      // For now, just register them
     }
 
     storedUsers.push(newUser);
