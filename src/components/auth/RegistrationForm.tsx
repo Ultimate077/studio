@@ -43,7 +43,7 @@ const formSchema = z.object({
     path: ["confirmPassword"],
 });
 
-const ADMIN_EMAIL = "admin@example.com";
+const ADMIN_EMAIL = "ultimateekpo77@gmail.com";
 
 export default function RegistrationForm() {
     const { toast } = useToast();
@@ -170,7 +170,7 @@ export default function RegistrationForm() {
                                         <FormControl>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Select your role" />
-                                        </SelectTrigger>
+                                        </Trigger>
                                         </FormControl>
                                         <SelectContent>
                                             <SelectItem value="contestant">Contestant</SelectItem>
