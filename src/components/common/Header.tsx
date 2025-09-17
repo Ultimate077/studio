@@ -20,7 +20,7 @@ const Header = () => {
           </span>
         </Link>
         <nav className="flex items-center gap-4">
-          <Link href="/#contestants" className="text-sm font-medium transition-colors hover:text-primary">
+          <Link href="/register" className="text-sm font-medium transition-colors hover:text-primary">
             Contestants
           </Link>
           <Link href="/#contact" className="text-sm font-medium transition-colors hover:text-primary">
@@ -31,6 +31,11 @@ const Header = () => {
                {user.role === 'participant' && (
                 <Button asChild variant="ghost">
                   <Link href="/participant">Dashboard</Link>
+                </Button>
+              )}
+               {user.role === 'contestant' && (
+                <Button asChild variant="ghost">
+                  <Link href="/contestant">Dashboard</Link>
                 </Button>
               )}
               {user.role === 'admin' && (
