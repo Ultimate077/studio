@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Raffia City Pageant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="form-card">
+          <div class="form-card-header">
+            <h1 class="headline">Create an Account</h1>
+            <p>Sign up to vote and get the latest updates on your favorite contestants.</p>
+          </div>
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+              <span class="field-error" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" placeholder="••••••••" />
+              <span class="field-error" id="password-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="confirm-password">Confirm Password</label>
+              <input type="password" id="confirm-password" name="confirmPassword" placeholder="••••••••" />
+              <span class="field-error" id="confirm-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="role">Select your role</label>
+              <select id="role" name="role">
+                <option value="" disabled selected>Select your role</option>
+                <option value="participant">Participant (Voter)</option>
+                <option value="contestant">Contestant</option>
+                <option value="admin">Admin</option>
+              </select>
+              <span class="field-error" id="role-error"></span>
+            </div>
+            <div id="form-error" class="alert alert-error" style="display:none"></div>
+
+            <!-- Payment notice shown only for contestant role -->
+            <div id="payment-notice" class="alert alert-info" style="display:none">
+              A registration fee is required for contestants. You will be prompted to pay after submitting.
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Create Account</button>
+          </form>
+          <p class="form-footer">
+            Already have an account? <a href="login.html">Login</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+  <script>
+    document.getElementById('role').addEventListener('change', function() {
+      document.getElementById('payment-notice').style.display =
+        this.value === 'contestant' ? 'block' : 'none';
+    });
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm  = document.getElementById('confirm-password').value;
+      const role     = document.getElementById('role').value;
+
+      const emailErr   = document.getElementById('email-error');
+      const passErr    = document.getElementById('password-error');
+      const confirmErr = document.getElementById('confirm-error');
+      const roleErr    = document.getElementById('role-error');
+      const formErr    = document.getElementById('form-error');
+
+      [emailErr, passErr, confirmErr, roleErr].forEach(el => el.textContent = '');
+      formErr.style.display = 'none';
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailErr.textContent = 'Please enter a valid email address.'; valid = false;
+      }
+      if (password.length < 8) {
+        passErr.textContent = 'Password must be at least 8 characters.'; valid = false;
+      }
+      if (password !== confirm) {
+        confirmErr.textContent = 'Passwords do not match.'; valid = false;
+      }
+      if (!role) {
+        roleErr.textContent = 'Please select a role.'; valid = false;
+      }
+      if (!valid) return;
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      if (users.find(u => u.email === email)) {
+        formErr.textContent = 'An account with this email already exists.';
+        formErr.style.display = 'block';
+        return;
+      }
+
+      const newUser = { email, password, role };
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      localStorage.setItem('user', JSON.stringify(newUser));
+
+      const dest = { participant: 'participant.html', contestant: 'contestant-dashboard.html', admin: 'admin.html' };
+      window.location.href = dest[role] || 'index.html';
+    });
+  </script>
+</body>
+</html>

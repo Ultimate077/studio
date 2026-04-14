@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contestant — Raffia City Pageant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section" id="profile-section">
+      <div class="container" id="profile-content">
+        <p class="section-sub">Loading...</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+  <script>
+    const contestants = [
+      { slug: "amina-al-jabi", name: "Amina Al-Jabi", img: "https://picsum.photos/seed/contestant1/500/750",
+        intro: "A passionate advocate for environmental conservation, Amina is a recent botany graduate. She hopes to use the pageant platform to promote sustainable living and community gardening projects throughout Raffia City.",
+        ambitions: "Looking to the future, Amina plans to establish a non-profit organization dedicated to urban greening. Her goal is to create rooftop gardens on public buildings, providing fresh produce for local communities and beautifying the cityscape.",
+        community: "Amina is deeply rooted in her community, volunteering weekly at the Raffia City Botanical Gardens. She leads educational workshops for children, teaching them about native plant species and the importance of biodiversity.",
+        gallery: ["https://picsum.photos/seed/gallery1a/800/600","https://picsum.photos/seed/gallery1b/800/600","https://picsum.photos/seed/gallery1c/800/600"] },
+      { slug: "bella-chen", name: "Bella Chen", img: "https://picsum.photos/seed/contestant2/500/750",
+        intro: "A talented musician and composer, Bella believes in the power of music to heal and unite. She has performed at numerous charity events and dreams of opening a music school for underprivileged children.",
+        ambitions: "Bella's primary ambition is to make music education accessible to all. She is currently developing a business plan for a mobile music bus that will travel to underserved neighborhoods, offering free instrument lessons.",
+        community: "Every weekend, Bella volunteers at a local senior center, where she plays the piano and leads sing-alongs. She finds immense joy in connecting with the elderly residents through music.",
+        gallery: ["https://picsum.photos/seed/gallery2a/800/600","https://picsum.photos/seed/gallery2b/800/600","https://picsum.photos/seed/gallery2c/800/600"] },
+      { slug: "chloe-davis", name: "Chloe Davis", img: "https://picsum.photos/seed/contestant3/500/750",
+        intro: "An aspiring architect, Chloe is fascinated by the blend of modern and traditional design. Her goal is to create beautiful, functional, and sustainable public spaces that reflect the unique spirit of Raffia City.",
+        ambitions: "Chloe hopes to one day lead a major urban renewal project in the city's historic district, preserving architectural heritage while integrating modern, eco-friendly technologies.",
+        community: "Chloe volunteers with Habitat for Humanity, lending her design skills to help build affordable housing. She believes that good design should be a right, not a privilege.",
+        gallery: ["https://picsum.photos/seed/gallery3a/800/600","https://picsum.photos/seed/gallery3b/800/600","https://picsum.photos/seed/gallery3c/800/600"] },
+      { slug: "daniela-rodriguez", name: "Daniela Rodriguez", img: "https://picsum.photos/seed/contestant4/500/750",
+        intro: "A culinary artist with a flair for fusion cuisine, Daniela owns a small but popular bistro. She champions local producers and aims to put Raffia City on the map as a top food destination.",
+        ambitions: "Daniela's dream is to earn a Michelin star for her bistro and write a cookbook celebrating the region's culinary heritage.",
+        community: "Once a month, Daniela hosts free cooking classes for low-income families at her bistro, teaching them to prepare nutritious, budget-friendly meals using locally sourced produce.",
+        gallery: ["https://picsum.photos/seed/gallery4a/800/600","https://picsum.photos/seed/gallery4b/800/600","https://picsum.photos/seed/gallery4c/800/600"] },
+      { slug: "eliza-vaughn", name: "Eliza Vaughn", img: "https://picsum.photos/seed/contestant5/500/750",
+        intro: "With a degree in journalism, Eliza is committed to telling the stories that matter. She currently works as a reporter for a local news outlet and is passionate about investigative journalism.",
+        ambitions: "Eliza aims to produce a documentary series that shines a light on the unsung heroes of Raffia City, giving a voice to the voiceless.",
+        community: "She volunteers her time to teach media literacy workshops at local high schools, helping young people become critical consumers of information.",
+        gallery: ["https://picsum.photos/seed/gallery5a/800/600","https://picsum.photos/seed/gallery5b/800/600","https://picsum.photos/seed/gallery5c/800/600"] },
+      { slug: "fatima-khan", name: "Fatima Khan", img: "https://picsum.photos/seed/contestant6/500/750",
+        intro: "A dedicated social worker, Fatima focuses on youth empowerment and education. She runs a mentorship program connecting young people with local professionals.",
+        ambitions: "Fatima's long-term goal is to secure funding to expand her mentorship program city-wide, ensuring every young person has access to a mentor.",
+        community: "Fatima organizes an annual Career Day for local teens, bringing in professionals from various fields to inspire the next generation of leaders.",
+        gallery: ["https://picsum.photos/seed/gallery6a/800/600","https://picsum.photos/seed/gallery6b/800/600","https://picsum.photos/seed/gallery6c/800/600"] },
+    ];
+
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    const c = contestants.find(x => x.slug === slug);
+    const el = document.getElementById('profile-content');
+
+    if (!c) {
+      el.innerHTML = '<p class="section-sub">Contestant not found. <a href="index.html">Go back</a></p>';
+    } else {
+      document.title = c.name + ' — Raffia City Pageant';
+      el.innerHTML = `
+        <a href="index.html#contestants" class="back-link">&larr; Back to Contestants</a>
+        <div class="profile-grid">
+          <div class="profile-img-wrap">
+            <img src="${c.img}" alt="${c.name}" />
+          </div>
+          <div class="profile-info">
+            <h1 class="headline profile-name">${c.name}</h1>
+            <div class="profile-block">
+              <h2 class="headline profile-section-title">Introduction</h2>
+              <p>${c.intro}</p>
+            </div>
+            <div class="profile-block">
+              <h2 class="headline profile-section-title">Ambitions</h2>
+              <p>${c.ambitions}</p>
+            </div>
+            <div class="profile-block">
+              <h2 class="headline profile-section-title">Community Involvement</h2>
+              <p>${c.community}</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-section">
+          <h2 class="headline section-title">Gallery</h2>
+          <div class="profile-gallery">
+            ${c.gallery.map(src => `<div class="profile-gallery-img"><img src="${src}" alt="${c.name} gallery" /></div>`).join('')}
+          </div>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
